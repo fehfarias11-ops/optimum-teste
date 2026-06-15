@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Resultados · RH</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap');
+:root {
+  --gold:#b8924a; --gold-lt:#d4ae78; --gold-soft:#f7f2ea; --gold-bd:#dfd0b0;
+  --dark:#18160f; --dark2:#252117; --ink:#2a2519; --ink-mid:#6b5f4a;
+  --ink-lt:#a89880; --bg:#f5f3ef; --white:#fff; --border:#e4ddd1;
+  --green:#2a7a5a; --green-soft:#e8f5ef;
+  --amber:#c97a10; --amber-soft:#fef3e2;
+  --red:#c0412a; --red-soft:#fdf0ed;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+/* LOGIN */
+#login-screen{
+  display:flex; align-items:center; justify-content:center;
+  min-height:100vh; background:var(--dark);
+}
+.login-box{
+  background:var(--dark2); border:1px solid rgba(184,146,74,.2);
+  border-radius:16px; padding:48px 40px; width:100%; max-width:380px; text-align:center;
+}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:32px}
+.login-logo strong{font-size:18px;font-weight:700;color:#fff}
+.login-logo span{font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);display:block;margin-top:2px}
+.login-box h2{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:8px}
+.login-box p{font-size:13px;color:var(--ink-lt);margin-bottom:28px;line-height:1.6}
+.login-field{text-align:left;margin-bottom:20px}
+.login-field label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-lt);margin-bottom:7px}
+.login-field input{
+  width:100%; padding:12px 16px;
+  background:rgba(255,255,255,.06); border:1.5px solid rgba(184,146,74,.25);
+  border-radius:8px; color:#fff; font-family:'Inter',sans-serif; font-size:14px; outline:none;
+  transition:border-color .2s;
+}
+.login-field input:focus{border-color:var(--gold)}
+.login-field input::placeholder{color:rgba(255,255,255,.25)}
+.btn-login{
+  width:100%; padding:14px; background:var(--gold); color:var(--dark);
+  border:none; border-radius:8px; font-family:'Inter',sans-serif;
+  font-size:14px; font-weight:700; cursor:pointer; transition:background .2s;
+  letter-spacing:.02em;
+}
+.btn-login:hover{background:var(--gold-lt)}
+.login-err{color:#e07070;font-size:12px;margin-top:12px;display:none}
+
+/* APP */
+#app{display:none}
+
+/* NAV */
+.nav{background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;border-bottom:2px solid rgba(184,146,74,.25)}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-brand strong{font-size:15px;font-weight:700;color:#fff}
+.nav-brand span{font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);display:block}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-tag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt)}
+.btn-logout{background:rgba(184,146,74,.15);border:1px solid rgba(184,146,74,.3);color:var(--gold-lt);font-size:11px;font-weight:600;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+.btn-logout:hover{background:rgba(184,146,74,.25)}
+.gold-bar{height:3px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-lt) 55%,rgba(184,146,74,0) 100%)}
+
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+
+/* STATS CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(42,37,25,.05)}
+.stat-card .label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-lt);margin-bottom:8px}
+.stat-card .value{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--ink)}
+.stat-card .sub{font-size:11px;color:var(--ink-lt);margin-top:4px}
+
+/* SECTION TITLE */
+.sec-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CANDIDATO CARD */
+.cand-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 4px rgba(42,37,25,.05)}
+.cand-head{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cand-info h3{font-size:15px;font-weight:700;color:var(--ink)}
+.cand-info p{font-size:12px;color:var(--ink-lt);margin-top:2px}
+.cand-head-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.cand-date{font-size:11px;color:var(--ink-lt)}
+.badge{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.badge-ok{background:var(--green-soft);color:var(--green)}
+.badge-mid{background:var(--amber-soft);color:var(--amber)}
+.badge-low{background:var(--red-soft);color:var(--red)}
+.total-score{font-size:13px;font-weight:700;color:var(--ink-mid)}
+
+/* GRID COMP */
+.cand-body{padding:22px 24px}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-bottom:20px}
+.comp-row{}
+.comp-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.comp-name{font-size:12px;font-weight:600;color:var(--ink)}
+.comp-score{font-size:11px;font-weight:700;color:var(--ink-mid)}
+.bar-bg{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.bar-ok{background:linear-gradient(90deg,#2a7a5a,#4aab85)}
+.bar-mid{background:linear-gradient(90deg,#c97a10,#e8a030)}
+.bar-low{background:linear-gradient(90deg,#c0412a,#e06050)}
+
+/* PARECER */
+.parecer-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px 20px}
+.parecer-box .p-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.parecer-box .p-label::after{content:'';flex:1;height:1px;background:var(--gold-bd)}
+.parecer-text{font-size:12px;color:var(--ink-mid);line-height:1.75;white-space:pre-wrap}
+
+/* TOGGLE */
+.toggle-btn{background:none;border:none;cursor:pointer;color:var(--gold);font-size:11px;font-weight:600;padding:0;letter-spacing:.04em;text-decoration:underline;font-family:'Inter',sans-serif}
+
+/* EMPTY */
+.empty{text-align:center;padding:80px 24px}
+.empty-icon{font-size:40px;margin-bottom:16px}
+.empty h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
+.empty p{font-size:14px;color:var(--ink-mid);line-height:1.7}
+
+/* LOADING */
+.loading-state{text-align:center;padding:60px;color:var(--ink-lt);font-size:14px}
+
+@media(max-width:700px){
+  .nav{padding:0 20px;height:56px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .comp-grid{grid-template-columns:1fr}
+  .cand-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div>
+        <strong>Optimum</strong>
+        <span>Soluções Digitais</span>
+      </div>
+    </div>
+    <h2>Painel de RH</h2>
+    <p>Acesso restrito à equipe de Gestão de Pessoas</p>
+    <div class="login-field">
+      <label>Senha de acesso</label>
+      <input type="password" id="senha-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrar()">
+    </div>
+    <button class="btn-login" onclick="entrar()">Entrar →</button>
+    <div class="login-err" id="login-err">Senha incorreta. Tente novamente.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="gold-bar"></div>
+  <nav class="nav">
+    <div class="nav-brand">
+      <div>
+        <strong>Optimum</strong>
+        <span>Soluções Digitais</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="nav-tag">Painel RH · Resultados</span>
+      <button class="btn-logout" onclick="sair()">Sair</button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card"><div class="label">Candidatos</div><div class="value" id="st-total">—</div><div class="sub">responderam o teste</div></div>
+      <div class="stat-card"><div class="label">Recomendados</div><div class="value" id="st-ok" style="color:var(--green)">—</div><div class="sub">para avançar</div></div>
+      <div class="stat-card"><div class="label">Atenção</div><div class="value" id="st-mid" style="color:var(--amber)">—</div><div class="sub">avaliação adicional</div></div>
+      <div class="stat-card"><div class="label">Não rec.</div><div class="value" id="st-low" style="color:var(--red)">—</div><div class="sub">não recomendados</div></div>
+    </div>
+
+    <div class="sec-title">Candidatos avaliados</div>
+    <div id="lista-candidatos"><div class="loading-state">Carregando resultados…</div></div>
+  </div>
+</div>
+
+<script>
+// ── CONFIGURAÇÃO ──────────────────────────────
+const SENHA = 'optimumrh2025';   // ← ALTERE AQUI para sua senha
+
+// ── COMPETÊNCIAS ─────────────────────────────
+const COMPS = {
+  '💬 Comunicação':       {qs:['q1','q2','q3','q4','q5']},
+  '🔄 Adaptabilidade':    {qs:['q6','q7','q8','q9','q10']},
+  '⚡ Raciocínio Rápido':  {qs:['q11','q12','q13','q14','q15']},
+  '🤝 Relacionamento':    {qs:['q16','q17','q18','q19','q20']},
+  '🔍 Transparência':     {qs:['q21','q22','q23','q24','q25']},
+  '⚖️ Ética Profissional': {qs:['q26','q27','q28','q29','q30']},
+};
+
+const PARECERES = {
+  '💬 Comunicação': {
+    ALTO:'Demonstra comunicação clara e assertiva, com boa capacidade de adaptação de linguagem conforme o interlocutor.',
+    MÉDIO:'Apresenta habilidade comunicativa razoável. Pode demonstrar dificuldade em adaptar o discurso em situações de maior pressão.',
+    BAIXO:'Indica limitações relevantes na comunicação interpessoal. Requer atenção na entrevista.'
+  },
+  '🔄 Adaptabilidade': {
+    ALTO:'Mostra boa flexibilidade diante de mudanças. Encarará novos processos como oportunidade de crescimento.',
+    MÉDIO:'Adaptabilidade moderada. Pode apresentar resistência em cenários de alta incerteza.',
+    BAIXO:'Possível dificuldade em ambientes dinâmicos. Reagir de forma mais rígida a imprevistos. Aprofundar na entrevista.'
+  },
+  '⚡ Raciocínio Rápido': {
+    ALTO:'Demonstra agilidade na tomada de decisão e boa priorização mesmo com informações incompletas.',
+    MÉDIO:'Raciocínio analítico adequado, com margem de desenvolvimento em situações de alta urgência.',
+    BAIXO:'Pode ter dificuldade em priorizar e decidir com rapidez sob pressão. Validar na entrevista.'
+  },
+  '🤝 Relacionamento': {
+    ALTO:'Constrói vínculos profissionais com facilidade. Age como agente de integração com empatia.',
+    MÉDIO:'Relaciona-se satisfatoriamente, mas pode ter dificuldades em contextos de conflito.',
+    BAIXO:'Possível dificuldade nos relacionamentos. Comportamento mais reservado. Atenção se o cargo exige trabalho em equipe.'
+  },
+  '🔍 Transparência': {
+    ALTO:'Forte consistência entre discurso e comportamento. Comunica erros com prontidão e reconhece limitações.',
+    MÉDIO:'Razoável disposição para a transparência. Pode ser seletivo ao compartilhar informações.',
+    BAIXO:'Pode apresentar comportamento defensivo. Observar consistência entre respostas e postura na entrevista.'
+  },
+  '⚖️ Ética Profissional': {
+    ALTO:'Forte orientação ética. Age com integridade mesmo em situações de dilema.',
+    MÉDIO:'Base ética satisfatória. Pode ter respostas ambíguas em situações de conflito de interesse.',
+    BAIXO:'Sinais de alerta em relação à conduta ética. Recomenda-se investigação aprofundada antes de avançar.'
+  }
+};
+
+function classificar(s) { return s>=21?'ALTO':s>=14?'MÉDIO':'BAIXO'; }
+
+function gerarParecer(scores) {
+  const niveis = {};
+  let texto = '';
+  for (const [comp, score] of Object.entries(scores)) {
+    const n = classificar(score);
+    niveis[comp] = n;
+    texto += comp + ' (' + score + '/25 · ' + n + ')\n';
+    texto += PARECERES[comp]?.[n] || '' ;
+    texto += '\n\n';
+  }
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const altos  = Object.entries(niveis).filter(([,n])=>n==='ALTO').map(([c])=>c);
+  const medios = Object.entries(niveis).filter(([,n])=>n==='MÉDIO').map(([c])=>c);
+  const baixos = Object.entries(niveis).filter(([,n])=>n==='BAIXO').map(([c])=>c);
+  texto += '─────────────────\n';
+  if(altos.length)  texto += 'Pontos fortes: '    + altos.join(', ')  + '.\n';
+  if(medios.length) texto += 'Pontos de atenção: ' + medios.join(', ') + '.\n';
+  if(baixos.length) texto += 'Alertas: '           + baixos.join(', ') + '.\n';
+  texto += '\n';
+  if(total>=110)      texto += '✅ RECOMENDAÇÃO: Avançar no processo.';
+  else if(total>=75)  texto += '⚠️ RECOMENDAÇÃO: Avaliação adicional recomendada.';
+  else                texto += '🔴 RECOMENDAÇÃO: Não recomendado neste momento.';
+  return texto;
+}
+
+function getBadge(total) {
+  if(total>=110) return '<span class="badge badge-ok">✅ Recomendado</span>';
+  if(total>=75)  return '<span class="badge badge-mid">⚠️ Atenção</span>';
+  return '<span class="badge badge-low">🔴 Não rec.</span>';
+}
+
+function getBarClass(score) {
+  return score>=21?'bar-ok':score>=14?'bar-mid':'bar-low';
+}
+
+// ── LOGIN ─────────────────────────────────────
+function entrar() {
+  const v = document.getElementById('senha-input').value;
+  if(v === SENHA) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    carregarResultados();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+    document.getElementById('senha-input').value = '';
+    document.getElementById('senha-input').focus();
+  }
+}
+
+function sair() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('senha-input').value = '';
+}
+
+// ── CARREGAR DADOS ────────────────────────────
+async function carregarResultados() {
+  const lista = document.getElementById('lista-candidatos');
+  try {
+    const keysResult = await window.storage.list('resultado:');
+    const keys = keysResult?.keys || [];
+
+    if(!keys.length) {
+      lista.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><h3>Nenhum resultado ainda</h3><p>Assim que os candidatos completarem o teste,<br>os resultados aparecerão aqui automaticamente.</p></div>`;
+      document.getElementById('st-total').textContent = '0';
+      document.getElementById('st-ok').textContent = '0';
+      document.getElementById('st-mid').textContent = '0';
+      document.getElementById('st-low').textContent = '0';
+      return;
+    }
+
+    // Carregar todos
+    const candidatos = [];
+    for(const key of keys) {
+      try {
+        const r = await window.storage.get(key);
+        if(r) candidatos.push({key, ...JSON.parse(r.value)});
+      } catch(e) {}
+    }
+
+    // Ordenar do mais recente
+    candidatos.sort((a,b) => (b.key||'').localeCompare(a.key||''));
+
+    // Stats
+    let ok=0, mid=0, low=0;
+    for(const c of candidatos) {
+      const t = c.total || Object.values(c.scores||{}).reduce((a,b)=>a+b,0);
+      if(t>=110) ok++; else if(t>=75) mid++; else low++;
+    }
+    document.getElementById('st-total').textContent = candidatos.length;
+    document.getElementById('st-ok').textContent = ok;
+    document.getElementById('st-mid').textContent = mid;
+    document.getElementById('st-low').textContent = low;
+
+    // Renderizar cards
+    lista.innerHTML = candidatos.map((c, idx) => {
+      const scores = c.scores || {};
+      const total = c.total || Object.values(scores).reduce((a,b)=>a+b,0);
+      const parecer = gerarParecer(scores);
+      const compsHtml = Object.entries(scores).map(([comp, score]) => {
+        const pct = Math.round((score/25)*100);
+        const cls = getBarClass(score);
+        const nivel = classificar(score);
+        return `<div class="comp-row">
+          <div class="comp-label">
+            <span class="comp-name">${comp}</span>
+            <span class="comp-score">${score}/25 · ${nivel}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+
+      return `<div class="cand-card">
+        <div class="cand-head">
+          <div class="cand-info">
+            <h3>${c.nome || 'Candidato'}</h3>
+            <p>${c.email || ''} · ${c.cargo || ''}</p>
+          </div>
+          <div class="cand-head-right">
+            <span class="cand-date">${c.data || ''}</span>
+            <span class="total-score">${total}/150</span>
+            ${getBadge(total)}
+            <button class="toggle-btn" onclick="toggleParecer(${idx})">Ver parecer</button>
+          </div>
+        </div>
+        <div class="cand-body">
+          <div class="comp-grid">${compsHtml}</div>
+          <div class="parecer-box" id="parecer-${idx}" style="display:none">
+            <div class="p-label">Parecer interpretativo</div>
+            <div class="parecer-text">${parecer}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+  } catch(e) {
+    lista.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h3>Erro ao carregar</h3><p>Não foi possível acessar os dados. Verifique se o arquivo está hospedado corretamente.</p><p style="margin-top:8px;font-size:12px;color:#999">${e.message}</p></div>`;
+  }
+}
+
+function toggleParecer(idx) {
+  const el = document.getElementById('parecer-' + idx);
+  const btn = el.closest('.cand-card').querySelector('.toggle-btn');
+  if(el.style.display === 'none') {
+    el.style.display = 'block';
+    btn.textContent = 'Ocultar parecer';
+  } else {
+    el.style.display = 'none';
+    btn.textContent = 'Ver parecer';
+  }
+}
+
+// Enter no login
+document.addEventListener('keydown', e => {
+  if(e.key==='Enter' && document.getElementById('login-screen').style.display !== 'none') entrar();
+});
+</script>
+</body>
+</html>
